@@ -1,0 +1,100 @@
+#include<iostream>
+using namespace std;
+
+float getGradepoint(string grade)// convert grades into grade points
+{
+    if(grade =="O")
+    return 10;
+
+    else if(grade=="A+")
+    return 9;
+    
+    else if(grade=="A")
+    return 8;
+    
+    else if(grade=="B+")
+    return 7;
+    
+    else if(grade=="B")
+    return 6;
+
+    else if(grade=="C")
+    return 5;
+
+    else if(grade=="P")
+    return 4;
+
+    else if(grade=="F")
+    return 0;
+
+    else return 0;
+}
+
+int main()
+{
+    int n;
+    cout<<"--------------------"<<endl;
+    cout<<"Enter the number of courses: "<<endl;
+    cin>>n;// taking number of courses from user
+
+    string grade[100];
+    float credit[100];
+    float totalCredits =0;
+    float totalgradePoints=0;
+    
+    for(int i=0;i<n;i++)
+    {
+       cout<<"\nCourse "<<i+1<<endl;
+
+       cout<<"Enter grades (O,A+,A,B+,B,C,P,F): "<<endl;
+       cin>>grade[i];
+
+       cout<<"Enter the credits: "<<endl;
+       cin>>credit[i];
+
+       float gradePoint= getGradepoint(grade[i]);
+
+       totalCredits+=credit[i];
+       totalgradePoints+=gradePoint*credit[i];
+    }
+
+    float gpa= totalgradePoints / totalCredits;
+
+    cout<<"--------------------"<<endl;
+    cout<<"\nCourse details: "<<endl;
+    for(int i=0;i<n;i++)
+    {
+        cout<<"Course: "<<i+1<<"|Grades: "<<grade[i]<<" |Credits: "<<credit[i]<<endl;
+    }
+
+    cout<<"Total Credits: "<<totalCredits<<endl;
+    cout<<"GPA: "<<gpa<<endl;
+
+
+    cout<<"--------------------"<<endl;
+    int sem;
+    cout<<"Enter number of semesters: "<<endl;
+    cin>>sem;
+
+    float sgpa[20],semCredits[20];
+    float totalCGcredits=0, totalCGpoints=0;
+
+    for(int i=0;i<sem;i++)
+    {
+        cout<<"\nSemester: "<<i+1<<endl;
+        cout<<"Enter sgpa: "<<endl;
+        cin>>sgpa[i];
+
+        cout<<"Enter Total credits: "<<endl;
+        cin>>semCredits[i];
+
+        totalCGcredits+=semCredits[i];
+        totalCGpoints+=sgpa[i]*semCredits[i];
+    }
+
+    float cgpa= totalCGpoints / totalCGcredits;
+
+    cout<<"--------------------"<<endl;
+    cout<<"\nOverall CGPA: "<<cgpa;
+
+}
